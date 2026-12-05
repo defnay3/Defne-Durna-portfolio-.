@@ -50,7 +50,6 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Artık sabit kutu yok: Tüm sayfa serbest masaüstü alanı */
         .full-desktop-field {
             position: relative;
             width: 100%;
@@ -65,7 +64,6 @@
             width: fit-content;
         }
 
-        /* Sayfa geneline yayılmış, boşlukları azaltan açılış konumları */
         .pos-1 { position: absolute; top: 32px;  left: 14%; }  /* about me */
         .pos-2 { position: absolute; top: 36px;  right: 14%; } /* projects */
         .pos-3 { position: absolute; top: 215px; left: 4%; }   /* tech stack */
@@ -494,14 +492,22 @@
                 html: `
                     <div class="space-y-4">
                         <div class="flex items-center gap-3 pb-3 border-b border-[#e9b6c2]">
-                            <div class="w-11 h-11 rounded-xl bg-[#e9b6c2]/40 text-[#6b1224] flex items-center justify-center font-serif-title font-bold text-xl">D</div>
+                            <div class="w-11 h-11 rounded-xl bg-[#e9b6c2]/40 text-[#6b1224] flex items-center justify-center font-serif-title font-bold text-xl">
+                                D
+                            </div>
                             <div>
                                 <h3 class="font-bold text-lg text-[#6b1224]">Merhaba, ben Defne Durna!</h3>
                                 <p class="text-xs text-[#6e4730] font-medium">Selçuk Üniversitesi • Bilgisayar Mühendisliği (1. Sınıf)</p>
                             </div>
                         </div>
-                        <p>Teknolojiyi yalnızca kod yazmaktan ibaret görmeyen; kullanıcı deneyimi, estetik arayüz tasarımı ve gerçek problemlere çözüm üreten ürün geliştirme süreçlerine tutkuyla yaklaşan bir bilgisayar mühendisliği öğrencisiyim.</p>
-                        <p>Şu anda <strong>Modern Web Geliştirme (Frontend & Full-Stack)</strong>, algoritma temelleri ve yazılım mimarisi üzerine kendimi geliştiriyor; aynı zamanda üniversite topluluklarında rol alarak ekip çalışması ve organizasyon deneyimi kazanıyorum.</p>
+
+                        <p>
+                            Teknolojiyi yalnızca kod yazmaktan ibaret görmeyen; kullanıcı deneyimi, estetik arayüz tasarımı ve gerçek problemlere çözüm üreten ürün geliştirme süreçlerine tutkuyla yaklaşan bir bilgisayar mühendisliği öğrencisiyim.
+                        </p>
+                        <p>
+                            Şu anda <strong>Modern Web Geliştirme (Frontend & Full-Stack)</strong>, algoritma temelleri ve yazılım mimarisi üzerine kendimi geliştiriyor; aynı zamanda üniversite topluluklarında rol alarak ekip çalışması ve organizasyon deneyimi kazanıyorum.
+                        </p>
+
                         <div class="bg-[#dce7d0]/45 border border-[#b8cca4] rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5">
                             <div class="font-bold text-[#4a6125]">🎯 Odak Noktalarım</div>
                             <ul class="list-disc list-inside space-y-1 text-[#2b1a1d]">
@@ -520,29 +526,56 @@
                 html: `
                     <div class="space-y-4">
                         <p class="text-xs text-[#6e4730] font-mono-code">Toplam 3 öne çıkan proje listeleniyor:</p>
-                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4">
+
+                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4 hover:border-[#8da65c] transition">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h4 class="font-bold text-[#6b1224] text-base">1. Retro OS Kişisel Portfolyo</h4>
                                 <span class="text-[11px] font-mono-code bg-[#dce7d0] text-[#3e521d] px-2.5 py-0.5 rounded-full">Canlı</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">Klasik tekdüze şablonlar yerine etkileşimli bir masaüstü işletim sistemi deneyimi sunan, pötikare estetiğine sahip kişisel portfolyo arayüzü.</p>
+                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">
+                                Klasik tekdüze şablonlar yerine etkileşimli bir masaüstü işletim sistemi deneyimi sunan, pötikare estetiğine sahip kişisel portfolyo arayüzü.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">HTML5</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Tailwind CSS</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Vanilla JS</span>
+                            </div>
                             <div class="mt-3 pt-2.5 border-t border-gray-100 flex gap-3 text-xs font-semibold">
                                 <a href="https://github.com/defnay3/Defne-Durna-portfolio" target="_blank" class="text-[#6b1224] hover:underline">GitHub Reposu ↗</a>
                             </div>
                         </div>
-                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4">
+
+                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4 hover:border-[#8da65c] transition">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h4 class="font-bold text-[#6b1224] text-base">2. Girişim & Yatırım Takip Platformu</h4>
                                 <span class="text-[11px] font-mono-code bg-[#e9b6c2]/50 text-[#6b1224] px-2.5 py-0.5 rounded-full">Geliştirme Aşamasında</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">Erken aşama girişimlerin yatırım turlarını, metriklerini ve yatırımcı eşleşmelerini tek bir sade panel üzerinden takip etmeyi sağlayan web uygulaması konsepti.</p>
+                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">
+                                Erken aşama girişimlerin yatırım turlarını, metriklerini ve yatırımcı eşleşmelerini tek bir sade panel üzerinden takip etmeyi sağlayan web uygulaması konsepti.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">JavaScript</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">React</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">UI/UX</span>
+                            </div>
                         </div>
-                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4">
+
+                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4 hover:border-[#8da65c] transition">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h4 class="font-bold text-[#6b1224] text-base">3. Algoritma & Veri Yapıları Çalışma Deposu</h4>
                                 <span class="text-[11px] font-mono-code bg-[#dce7d0] text-[#3e521d] px-2.5 py-0.5 rounded-full">Açık Kaynak</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">C, C++ ve Python kullanarak çözdüğüm algoritma problemleri, bellek yönetimi pratikleri ve temel veri yapıları uygulamaları.</p>
+                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">
+                                C, C++ ve Python kullanarak çözdüğüm algoritma problemleri, bellek yönetimi pratikleri ve temel veri yapıları uygulamaları.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">C / C++</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Python</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Git</span>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-gray-100 flex gap-3 text-xs font-semibold">
+                                <a href="https://github.com/defnay3" target="_blank" class="text-[#6b1224] hover:underline">GitHub Profilim ↗</a>
+                            </div>
                         </div>
                     </div>
                 `
@@ -556,11 +589,23 @@
                         <div class="bg-[#241317] text-[#faf8f5] p-4 rounded-xl font-mono-code text-xs sm:text-sm overflow-x-auto leading-relaxed">
 <pre>{
   <span class="text-[#e9b6c2]">"student"</span>: <span class="text-[#dce7d0]">"Defne Durna"</span>,
-  <span class="text-[#e9b6c2]">"languages"</span>: [<span class="text-[#dce7d0]">"C"</span>, <span class="text-[#dce7d0]">"C++"</span>, <span class="text-[#dce7d0]">"Python"</span>, <span class="text-[#dce7d0]">"JavaScript (ES6+)"</span>],
-  <span class="text-[#e9b6c2]">"frontend"</span>: [<span class="text-[#dce7d0]">"HTML5"</span>, <span class="text-[#dce7d0]">"CSS3"</span>, <span class="text-[#dce7d0]">"Tailwind CSS"</span>, <span class="text-[#dce7d0]">"React"</span>],
-  <span class="text-[#e9b6c2]">"tools"</span>: [<span class="text-[#dce7d0]">"Git"</span>, <span class="text-[#dce7d0]">"GitHub"</span>, <span class="text-[#dce7d0]">"VS Code"</span>, <span class="text-[#dce7d0]">"Figma"</span>]
+  <span class="text-[#e9b6c2]">"languages"</span>: [
+    <span class="text-[#dce7d0]">"C"</span>, <span class="text-[#dce7d0]">"C++"</span>, <span class="text-[#dce7d0]">"Python"</span>, <span class="text-[#dce7d0]">"JavaScript (ES6+)"</span>
+  ],
+  <span class="text-[#e9b6c2]">"frontend"</span>: [
+    <span class="text-[#dce7d0]">"HTML5"</span>, <span class="text-[#dce7d0]">"CSS3"</span>, <span class="text-[#dce7d0]">"Tailwind CSS"</span>, <span class="text-[#dce7d0]">"React (Öğreniliyor)"</span>
+  ],
+  <span class="text-[#e9b6c2]">"tools_and_workflow"</span>: [
+    <span class="text-[#dce7d0]">"Git"</span>, <span class="text-[#dce7d0]">"GitHub"</span>, <span class="text-[#dce7d0]">"VS Code"</span>, <span class="text-[#dce7d0]">"Figma"</span>
+  ],
+  <span class="text-[#e9b6c2]">"soft_skills"</span>: [
+    <span class="text-[#dce7d0]">"Ekip İletişimi"</span>, <span class="text-[#dce7d0]">"Etkinlik Organizasyonu"</span>, <span class="text-[#dce7d0]">"Sunum"</span>
+  ]
 }</pre>
                         </div>
+                        <p class="text-xs text-[#6e4730]">
+                            * Yüzdelik barlar yerine proje geliştirdiğim ve düzenli pratik yaptığım teknolojileri listeliyorum.
+                        </p>
                     </div>
                 `
             },
@@ -575,7 +620,18 @@
                                 <h4 class="font-bold text-[#6e4730] text-base">Huawei Student Developer Group (HSD) Selçuk</h4>
                                 <span class="text-xs font-mono-code bg-[#6e4730] text-white px-2.5 py-0.5 rounded-full">Proje Komitesi • Core Team Member</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#3d291d] mt-2">HSD Selçuk Proje Komitesi'nde <strong>Core Team Member</strong> olarak görev alarak; öğrenci projelerinin fikir geliştirme süreçlerine dahil oluyor, teknik etkinlikler ve organizasyonlar için ekip koordinasyonuna katkı sağlıyorum.</p>
+                            <p class="text-xs sm:text-sm text-[#3d291d] mt-2">
+                                HSD Selçuk Proje Komitesi'nde <strong>Core Team Member</strong> olarak görev alarak; öğrenci projelerinin fikir geliştirme süreçlerine dahil oluyor, teknik etkinlikler ve hackathon organizasyonları için ekip koordinasyonuna katkı sağlıyorum.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-[#e9b6c2] rounded-xl p-4">
+                            <h4 class="font-bold text-[#6b1224] text-sm">Komitede Neler Yapıyorum?</h4>
+                            <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-[#4b3832]">
+                                <li>• Topluluk içi yazılım ve teknoloji projelerinin planlanması ve yürütülmesi</li>
+                                <li>• Farklı disiplinlerden geliştirici öğrencilerle ortak proje üretim kültürü oluşturma</li>
+                                <li>• Teknik atölye, seminer ve ekosistem etkinliklerinin organizasyon süreçleri</li>
+                            </ul>
                         </div>
                     </div>
                 `
@@ -589,22 +645,30 @@
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">🎭</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Tiyatro & Sahne Sanatları</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">Sahne arkası ve oyunculuk deneyimiyle yaratıcı ifade, empati ve ekip uyumu.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                Sahne arkası ve oyunculuk deneyimiyle yaratıcı ifade, empati ve ekip uyumu.
+                            </p>
                         </div>
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">🏐</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Voleybol</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">Takım ruhu, hızlı karar alma ve dinamik tempo benim için vazgeçilmez.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                Takım ruhu, hızlı karar alma ve dinamik tempo benim için vazgeçilmez.
+                            </p>
                         </div>
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">✨</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Etkinlik Organizasyonu</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">İnsanları bir araya getiren fikirleri planlamayı ve hayata geçirmeyi seviyorum.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                İnsanları bir araya getiren fikirleri planlamayı ve hayata geçirmeyi seviyorum.
+                            </p>
                         </div>
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">🌍</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Yabancı Dil & Kültür</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">Global teknoloji kaynaklarını takip etmek ve yeni diller öğrenmek.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                Global teknoloji kaynaklarını takip etmek ve yeni diller öğrenmek.
+                            </p>
                         </div>
                     </div>
                 `
@@ -614,19 +678,26 @@
                 title: "goals 2026 — 2026 Yol Haritam",
                 headerColor: "#c97b8e",
                 html: `
-                    <div class="space-y-2.5 text-xs sm:text-sm">
-                        <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
-                            <span><strong>Kişisel Portfolyo v2:</strong> Özgün retro OS tasarımını yayına almak ve projeleri düzenli güncellemek.</span>
-                        </label>
-                        <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
-                            <span><strong>Full-Stack Web Projesi:</strong> Gerçek veri tabanı bağlantılı uçtan uca bir web uygulamasını tamamlamak.</span>
-                        </label>
-                        <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
-                            <span><strong>Açık Kaynak & Hackathon:</strong> Hackathon'larda yer almak ve GitHub'da düzenli katkı sağlamak.</span>
-                        </label>
+                    <div class="space-y-3">
+                        <p class="text-xs font-mono-code text-[#6b1224]"># 2026 Mühendislik & Gelişim Hedefleri</p>
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
+                                <span><strong>Kişisel Portfolyo v2:</strong> Özgün retro OS tasarımını yayına almak ve projeleri düzenli güncellemek.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" class="mt-1 accent-[#6b1224]">
+                                <span><strong>Full-Stack Web Projesi:</strong> Gerçek veri tabanı bağlantılı uçtan uca bir web uygulamasını tamamlamak.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" class="mt-1 accent-[#6b1224]">
+                                <span><strong>Açık Kaynak & Hackathon:</strong> En az 2 hackathon'a katılmak ve GitHub'da düzenli katkı sağlamak.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" class="mt-1 accent-[#6b1224]">
+                                <span><strong>Algoritma & Veri Yapıları:</strong> C++ ve Python ile problem çözme pratiğini ileri seviyeye taşımak.</span>
+                            </label>
+                        </div>
                     </div>
                 `
             },
@@ -635,20 +706,61 @@
                 title: "contact me — İletişime Geç",
                 headerColor: "#6b1224",
                 html: `
-                    <div class="space-y-3">
-                        <a href="https://github.com/defnay3" target="_blank" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition">
-                            <div>
-                                <div class="font-bold text-sm text-[#2b1a1d]">GitHub</div>
-                                <div class="text-xs font-mono-code text-[#6e4730]">github.com/defnay3</div>
+                    <div class="space-y-4">
+                        <p class="text-sm text-[#4b3832]">
+                            Projeler, staj/ekip çalışmaları veya sadece tanışmak için bana aşağıdaki kanallardan ulaşabilirsin:
+                        </p>
+
+                        <div class="space-y-2.5">
+                            <a href="https://github.com/defnay3" target="_blank"
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#6b1224] text-white flex items-center justify-center font-mono-code font-bold text-xs">GH</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d] group-hover:text-[#6b1224]">GitHub</div>
+                                        <div class="text-xs font-mono-code text-[#6e4730]">github.com/defnay3</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[#6b1224]">Ziyaret Et ↗</span>
+                            </a>
+
+                            <a href="https://www.linkedin.com" target="_blank"
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#8da65c] text-white flex items-center justify-center font-mono-code font-bold text-xs">IN</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d] group-hover:text-[#6b1224]">LinkedIn</div>
+                                        <div class="text-xs font-mono-code text-[#6e4730]">Defne Durna</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[#6b1224]">Bağlantı Kur ↗</span>
+                            </a>
+
+                            <a href="https://medium.com/@defnedilaydurna" target="_blank"
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#6e4730] text-white flex items-center justify-center font-mono-code font-bold text-xs">MD</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d] group-hover:text-[#6b1224]">Medium</div>
+                                        <div class="text-xs font-mono-code text-[#6e4730]">@defnedilaydurna</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[#6b1224]">Yazıları Oku ↗</span>
+                            </a>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#dce7d0]/50 border border-[#b8cca4]">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#c97b8e] text-white flex items-center justify-center font-mono-code font-bold text-xs">@</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d]">E-Posta</div>
+                                        <div class="text-xs font-mono-code text-[#4b3832]" id="emailText">defnedilaydurna@gmail.com</div>
+                                    </div>
+                                </div>
+                                <button onclick="copyEmail()"
+                                    class="text-xs font-semibold bg-[#6b1224] text-[#faf8f5] px-3 py-1.5 rounded-lg hover:bg-[#520c1a] transition cursor-pointer">
+                                    Kopyala
+                                </button>
                             </div>
-                            <span class="text-xs font-semibold text-[#6b1224]">Ziyaret Et ↗</span>
-                        </a>
-                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#dce7d0]/50 border border-[#b8cca4]">
-                            <div>
-                                <div class="font-bold text-sm text-[#2b1a1d]">E-Posta</div>
-                                <div class="text-xs font-mono-code text-[#4b3832]" id="emailText">defnedilaydurna@gmail.com</div>
-                            </div>
-                            <button onclick="copyEmail()" class="text-xs font-semibold bg-[#6b1224] text-[#faf8f5] px-3 py-1.5 rounded-lg hover:bg-[#520c1a] transition cursor-pointer">Kopyala</button>
                         </div>
                     </div>
                 `
@@ -736,7 +848,6 @@
                 setTimeout(() => sparkle.remove(), 660);
             }
 
-            // Doğrudan piksel bazlı (1:1) sayfa geneli sınırları
             function getFullPageBounds(folder) {
                 const rect = folder.getBoundingClientRect();
                 const curX = parseFloat(folder.dataset.dragX || 0);
