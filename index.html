@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>defne_durna.portfolio | 2026</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        /* Design tokens & color palette */
         :root {
             --sage-dark: #8da65c;
             --sage-mid: #b8cca4;
@@ -34,6 +37,7 @@
             overflow-x: hidden;
         }
 
+        /* Sage green (#b8cca4) & cream (#faf8f5) gingham checkered desktop pattern */
         .gingham-bg {
             background-color: #faf8f5;
             background-image:
@@ -50,12 +54,13 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
+        /* Responsive wrapper for the 1280x740 logical desktop stage */
         .desktop-stage-wrapper {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: visible;
+            overflow: hidden;
         }
 
         .desktop-stage {
@@ -64,9 +69,9 @@
             height: 740px;
             flex-shrink: 0;
             transform-origin: center center;
-            overflow: visible;
         }
 
+        /* Centered portrait card */
         .center-portrait {
             position: absolute;
             top: 50%;
@@ -75,14 +80,16 @@
             z-index: 15;
         }
 
-        .pos-1 { position: absolute; top: 105px; left: 268px; }
-        .pos-2 { position: absolute; top: 118px; right: 170px; }
-        .pos-3 { position: absolute; top: 215px; left: 68px; }
-        .pos-5 { position: absolute; top: 342px; left: 340px; }
-        .pos-6 { position: absolute; top: 472px; left: 95px; }
-        .pos-4 { position: absolute; top: 300px; right: 325px; }
-        .pos-7 { position: absolute; top: 482px; right: 165px; }
+        /* Initial peripheral coordinates for the 7 folders on the 1280x740 stage */
+        .pos-1 { position: absolute; top: 105px; left: 268px; }  /* about me */
+        .pos-2 { position: absolute; top: 118px; right: 170px; } /* projects */
+        .pos-3 { position: absolute; top: 215px; left: 68px; }   /* tech stack */
+        .pos-5 { position: absolute; top: 342px; left: 340px; }  /* hobbies extra */
+        .pos-6 { position: absolute; top: 472px; left: 95px; }   /* goals 2026 */
+        .pos-4 { position: absolute; top: 300px; right: 325px; } /* community exp */
+        .pos-7 { position: absolute; top: 482px; right: 165px; } /* contact me */
 
+        /* Folder interaction, dragging & gliding states */
         .desktop-folder {
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
             cursor: grab;
@@ -110,6 +117,7 @@
             z-index: 22;
         }
 
+        /* Ice sparkle trail animation */
         @keyframes iceSparkleFade {
             0% {
                 opacity: 0.92;
@@ -126,12 +134,13 @@
         }
 
         .ice-sparkle {
-            position: fixed;
+            position: absolute;
             pointer-events: none;
-            z-index: 28;
+            z-index: 8;
             animation: iceSparkleFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        /* Retro modal & sticker animations */
         @keyframes windowPop {
             0% {
                 opacity: 0;
@@ -177,6 +186,7 @@
             box-shadow: 0 24px 48px -12px rgba(62, 16, 26, 0.32), 0 0 0 2px #6b1224;
         }
 
+        /* Custom subtle scrollbar */
         .retro-scroll::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -193,22 +203,25 @@
 </head>
 <body class="min-h-screen flex flex-col gingham-bg selection:bg-[#e9b6c2] selection:text-[#6b1224]">
 
+    <!-- TOP RETRO WINDOW BAR -->
     <header class="sticky top-0 z-30 w-full shadow-sm">
+        <!-- Upper sage status bar with 3 control dots, location & live clock -->
         <div class="bg-[#8da65c] px-4 py-2 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <button onclick="resetDesktop()" class="w-3 h-3 rounded-full bg-[#faf8f5] hover:bg-[#e9b6c2] transition inline-block shadow-xs cursor-pointer" title="Masaüstünü Sıfırla"></button>
-                <button onclick="adjustZoom(-0.08)" class="w-3 h-3 rounded-full bg-[#faf8f5] hover:bg-[#dce7d0] transition inline-block shadow-xs cursor-pointer" title="Küçült"></button>
-                <button onclick="adjustZoom(0.08)" class="w-3 h-3 rounded-full bg-[#faf8f5] hover:bg-[#dce7d0] transition inline-block shadow-xs cursor-pointer" title="Büyüt"></button>
+                <button type="button" onclick="resetDesktop()" class="w-3 h-3 rounded-full bg-[#faf8f5] hover:bg-[#e9b6c2] transition inline-block shadow-xs cursor-pointer" title="Masaüstünü Sıfırla"></button>
+                <button type="button" onclick="adjustZoom(-0.08)" class="w-3 h-3 rounded-full bg-[#faf8f5] hover:bg-[#dce7d0] transition inline-block shadow-xs cursor-pointer" title="Küçült"></button>
+                <button type="button" onclick="adjustZoom(0.08)" class="w-3 h-3 rounded-full bg-[#faf8f5] hover:bg-[#dce7d0] transition inline-block shadow-xs cursor-pointer" title="Büyüt"></button>
             </div>
             <span class="text-[11px] font-mono-code text-[#faf8f5]/95 tracking-wider hidden sm:inline">
                 Selçuk Üniversitesi • Bilgisayar Mühendisliği OS v2.6
             </span>
             <div class="flex items-center gap-3 text-[11px] font-mono-code text-[#faf8f5] font-medium">
                 <span class="hidden md:inline opacity-90">Konya, TR</span>
-                <span id="liveClock">17:37</span>
+                <span id="liveClock">19:25</span>
             </div>
         </div>
 
+        <!-- Lower Finder header bar -->
         <div class="bg-[#faf8f5]/95 backdrop-blur-xs border-b border-[#b8cca4]/70 px-5 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div>
@@ -219,30 +232,34 @@
                 </div>
             </div>
 
+            <!-- Right action controls: Finder, Shuffle (S), Zoom In/Out, Share Link, Reset -->
             <div class="flex items-center gap-1 sm:gap-2">
-                <button onclick="openFolder('about')" title="Dosya Gezginini Aç"
+                <button type="button" onclick="openFolder('about')" title="Dosya Gezginini Aç"
                     class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono-code font-semibold bg-[#dce7d0]/70 text-[#3e521d] hover:bg-[#dce7d0] transition cursor-pointer mr-1">
                     <span>📂 Finder</span>
                 </button>
-                <button id="shuffleBtn" onclick="shuffleFolders()" title="Tüm Dosyaları Tüm Sayfada Karıştır (S)"
+                <button type="button" id="shuffleBtn" onclick="shuffleFolders()" title="Tüm Dosyaları Masaüstünde Karıştır (S)"
                     class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono-code font-semibold bg-[#e9b6c2]/55 text-[#6b1224] border border-[#c97b8e] hover:bg-[#e9b6c2]/85 active:translate-y-0.5 transition cursor-pointer mr-1 shadow-2xs">
                     <span>🔀 Karıştır</span>
                 </button>
-                <button onclick="adjustZoom(0.08)" title="Masaüstünü Yakınlaştır"
+                <!-- Zoom In -->
+                <button type="button" onclick="adjustZoom(0.08)" title="Masaüstünü Yakınlaştır"
                     class="p-2 rounded-lg text-[#6b1224] hover:bg-[#dce7d0]/60 transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="7"></circle>
                         <path stroke-linecap="round" d="M20 20l-3.5-3.5M11 8v6M8 11h6"></path>
                     </svg>
                 </button>
-                <button onclick="adjustZoom(-0.08)" title="Masaüstünü Uzaklaştır"
+                <!-- Zoom Out -->
+                <button type="button" onclick="adjustZoom(-0.08)" title="Masaüstünü Uzaklaştır"
                     class="p-2 rounded-lg text-[#6b1224] hover:bg-[#dce7d0]/60 transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="7"></circle>
                         <path stroke-linecap="round" d="M20 20l-3.5-3.5M8 11h6"></path>
                     </svg>
                 </button>
-                <button onclick="copyPortfolioLink()" title="Portfolyo Bağlantısını Kopyala"
+                <!-- Share / Copy Link -->
+                <button type="button" onclick="copyPortfolioLink()" title="Portfolyo Bağlantısını Kopyala"
                     class="p-2 rounded-lg text-[#6b1224] hover:bg-[#dce7d0]/60 transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="18" cy="5" r="3"></circle>
@@ -251,7 +268,8 @@
                         <path stroke-linecap="round" d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
                     </svg>
                 </button>
-                <button onclick="resetDesktop()" title="Masaüstü Düzenini Sıfırla"
+                <!-- Reset Desktop -->
+                <button type="button" onclick="resetDesktop()" title="Masaüstü Düzenini Sıfırla"
                     class="p-2 rounded-lg text-[#6b1224] hover:bg-[#dce7d0]/60 transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-2.64-6.36L21 8"></path>
@@ -262,20 +280,25 @@
         </div>
     </header>
 
-    <main class="flex-1 w-full flex items-center justify-center py-3 overflow-visible">
+    <!-- MAIN INTERACTIVE DESKTOP STAGE -->
+    <main class="flex-1 w-full flex items-center justify-center py-3 overflow-hidden">
         <div id="stageWrapper" class="desktop-stage-wrapper">
             <div id="desktopCanvas" class="desktop-stage">
 
+                <!-- CENTER PORTRAIT CARD -->
                 <div class="center-portrait flex flex-col items-center">
                     <div class="relative group">
+                        <!-- Left Upper Corner Interactive Sticker Slot -->
                         <button type="button" id="leftStickerBtn" onclick="cycleSticker('left')" title="Sol çıkartmayı değiştirmek için tıkla"
                             class="sticker-slot w-24 h-24 absolute -top-9 -left-11 z-20 drop-shadow-md flex items-center justify-center focus:outline-none">
                         </button>
 
+                        <!-- Right Upper Corner Interactive Sticker Slot -->
                         <button type="button" id="rightStickerBtn" onclick="cycleSticker('right')" title="Sağ çıkartmayı değiştirmek için tıkla"
                             class="sticker-slot w-20 h-20 absolute -top-7 -right-9 z-20 drop-shadow-md flex items-center justify-center focus:outline-none">
                         </button>
 
+                        <!-- Burgundy (#6b1224) 5px Bordered Portrait Frame (275x345) -->
                         <div class="rounded-2xl border-[5px] border-[#6b1224] bg-[#f4ede4] overflow-hidden shadow-lg relative" style="width: 275px; height: 345px;">
                             <img id="profileImage"
                                  src="./profil.jpg"
@@ -285,6 +308,7 @@
                         </div>
                     </div>
 
+                    <!-- Name, Role Badge & Sticker Selector Popover -->
                     <div class="text-center mt-2.5 relative">
                         <h2 class="font-serif-title text-5xl font-extrabold text-[#6b1224] tracking-tight leading-none">
                             defne
@@ -293,6 +317,7 @@
                             Bilgisayar Mühendisliği Öğrencisi
                         </p>
 
+                        <!-- Sticker Customizer Toggle Button -->
                         <div class="mt-1.5 flex justify-center">
                             <button type="button" id="stickerToggleBtn" onclick="toggleStickerPalette(event)"
                                 class="inline-flex items-center gap-1.5 bg-[#faf8f5]/95 hover:bg-[#e9b6c2]/35 border border-[#c97b8e] text-[#6b1224] text-[11px] font-mono-code font-semibold px-3 py-1 rounded-full shadow-2xs transition cursor-pointer">
@@ -300,6 +325,7 @@
                             </button>
                         </div>
 
+                        <!-- Retro Sticker Selector Popover -->
                         <div id="stickerPalette" onclick="event.stopPropagation()"
                             class="hidden mt-2 bg-[#faf8f5] border-2 border-[#6b1224] rounded-2xl p-3.5 shadow-xl text-left z-40 relative retro-window" style="width: 300px;">
                             <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#e9b6c2]">
@@ -307,16 +333,19 @@
                                 <button type="button" onclick="closeStickerPalette()" class="text-[11px] font-mono-code text-[#6e4730] hover:text-[#6b1224] cursor-pointer">✕</button>
                             </div>
 
+                            <!-- Left Corner Options -->
                             <div class="mb-2.5">
                                 <div class="text-[10px] font-mono-code text-[#6e4730] mb-1.5">Sol Üst Köşe</div>
                                 <div id="leftStickerOptions" class="grid grid-cols-4 gap-1.5"></div>
                             </div>
 
+                            <!-- Right Corner Options -->
                             <div class="mb-2.5">
                                 <div class="text-[10px] font-mono-code text-[#6e4730] mb-1.5">Sağ Üst Köşe</div>
                                 <div id="rightStickerOptions" class="grid grid-cols-4 gap-1.5"></div>
                             </div>
 
+                            <!-- Quick Combos -->
                             <div class="pt-2 border-t border-[#b8cca4]/60 flex items-center justify-between gap-1.5">
                                 <button type="button" onclick="applyStickerCombo('ribbon', 'cursor')"
                                     class="flex-1 text-[10px] font-mono-code bg-[#e9b6c2]/45 hover:bg-[#e9b6c2]/75 text-[#6b1224] font-semibold py-1 px-2 rounded-lg transition cursor-pointer">
@@ -335,6 +364,7 @@
                     </div>
                 </div>
 
+                <!-- 1. Folder: about me (Layered Paper Sheets + Dusty Rose) -->
                 <div data-folder="about" class="desktop-folder pos-1 flex flex-col items-center group focus:outline-none">
                     <svg class="w-36 h-32 pointer-events-none" viewBox="0 0 144 128" fill="none">
                         <path d="M10 28C10 20.268 16.268 14 24 14H52C56.2 14 60.2 15.9 62.8 19.2L68.5 26.5H120C127.732 26.5 134 32.768 134 40.5V98C134 105.732 127.732 112 120 112H24C16.268 112 10 105.732 10 98V28Z" fill="#b8687c"/>
@@ -350,6 +380,7 @@
                     </span>
                 </div>
 
+                <!-- 2. Folder: projects (Layered Paper Sheets + Sage Green) -->
                 <div data-folder="projects" class="desktop-folder pos-2 flex flex-col items-center group focus:outline-none">
                     <svg class="w-36 h-32 pointer-events-none" viewBox="0 0 144 128" fill="none">
                         <path d="M10 28C10 20.268 16.268 14 24 14H52C56.2 14 60.2 15.9 62.8 19.2L68.5 26.5H120C127.732 26.5 134 32.768 134 40.5V98C134 105.732 127.732 112 120 112H24C16.268 112 10 105.732 10 98V28Z" fill="#7c944e"/>
@@ -365,6 +396,7 @@
                     </span>
                 </div>
 
+                <!-- 3. Folder: tech stack (Layered Paper Sheets + Deep Burgundy) -->
                 <div data-folder="skills" class="desktop-folder pos-3 flex flex-col items-center group focus:outline-none">
                     <svg class="w-36 h-32 pointer-events-none" viewBox="0 0 144 128" fill="none">
                         <path d="M10 28C10 20.268 16.268 14 24 14H52C56.2 14 60.2 15.9 62.8 19.2L68.5 26.5H120C127.732 26.5 134 32.768 134 40.5V98C134 105.732 127.732 112 120 112H24C16.268 112 10 105.732 10 98V28Z" fill="#520c1a"/>
@@ -380,6 +412,7 @@
                     </span>
                 </div>
 
+                <!-- 4. Folder: community exp (Layered Paper Sheets + Warm Brown) -->
                 <div data-folder="community" class="desktop-folder pos-4 flex flex-col items-center group focus:outline-none">
                     <svg class="w-36 h-32 pointer-events-none" viewBox="0 0 144 128" fill="none">
                         <path d="M10 28C10 20.268 16.268 14 24 14H52C56.2 14 60.2 15.9 62.8 19.2L68.5 26.5H120C127.732 26.5 134 32.768 134 40.5V98C134 105.732 127.732 112 120 112H24C16.268 112 10 105.732 10 98V28Z" fill="#593825"/>
@@ -395,6 +428,7 @@
                     </span>
                 </div>
 
+                <!-- 5. Folder: hobbies extra (Layered Paper Sheets + Sage Green) -->
                 <div data-folder="hobbies" class="desktop-folder pos-5 flex flex-col items-center group focus:outline-none">
                     <svg class="w-36 h-32 pointer-events-none" viewBox="0 0 144 128" fill="none">
                         <path d="M10 28C10 20.268 16.268 14 24 14H52C56.2 14 60.2 15.9 62.8 19.2L68.5 26.5H120C127.732 26.5 134 32.768 134 40.5V98C134 105.732 127.732 112 120 112H24C16.268 112 10 105.732 10 98V28Z" fill="#7c944e"/>
@@ -410,6 +444,7 @@
                     </span>
                 </div>
 
+                <!-- 6. Folder: goals 2026 (Layered Paper Sheets + Pastel Pink) -->
                 <div data-folder="goals" class="desktop-folder pos-6 flex flex-col items-center group focus:outline-none">
                     <svg class="w-36 h-32 pointer-events-none" viewBox="0 0 144 128" fill="none">
                         <path d="M10 28C10 20.268 16.268 14 24 14H52C56.2 14 60.2 15.9 62.8 19.2L68.5 26.5H120C127.732 26.5 134 32.768 134 40.5V98C134 105.732 127.732 112 120 112H24C16.268 112 10 105.732 10 98V28Z" fill="#d99fae"/>
@@ -425,6 +460,7 @@
                     </span>
                 </div>
 
+                <!-- 7. Folder: contact me (Layered Paper Sheets + Deep Burgundy) -->
                 <div data-folder="contact" class="desktop-folder pos-7 flex flex-col items-center group focus:outline-none">
                     <svg class="w-36 h-32 pointer-events-none" viewBox="0 0 144 128" fill="none">
                         <path d="M10 28C10 20.268 16.268 14 24 14H52C56.2 14 60.2 15.9 62.8 19.2L68.5 26.5H120C127.732 26.5 134 32.768 134 40.5V98C134 105.732 127.732 112 120 112H24C16.268 112 10 105.732 10 98V28Z" fill="#520c1a"/>
@@ -444,43 +480,50 @@
         </div>
     </main>
 
+    <!-- FOOTER HINT BAR -->
     <footer class="w-full py-2 px-4 text-center text-xs text-[#4b3832]/85 font-medium">
         <span class="bg-[#faf8f5]/90 border border-[#b8cca4] px-3.5 py-1 rounded-full inline-block shadow-2xs">
-            ✨ Klasörleri sürükleyebilir, tüm sayfada karıştırabilir veya üzerine tıklayıp açabilirsin • <span class="font-mono-code text-[#6b1224]">@defnay3</span>
+            ✨ Klasörleri sürükleyebilir, karıştırabilir veya tıklayıp açabilirsin • <span class="font-mono-code text-[#6b1224]">@defnay3</span>
         </span>
     </footer>
 
+    <!-- RETRO INFO WINDOW MODAL -->
     <div id="modalBackdrop" onclick="closeModalOnBackdrop(event)"
          class="fixed inset-0 z-50 hidden bg-[#2b1a1d]/35 backdrop-blur-[2px] p-4 flex items-center justify-center">
         <div id="modalWindow" class="retro-window w-full max-w-xl bg-[#faf8f5] rounded-2xl overflow-hidden flex flex-col max-h-[86vh]">
+            <!-- Modal Header -->
             <div id="modalHeader" class="bg-[#6b1224] text-[#faf8f5] px-4 py-3 flex items-center justify-between transition-colors duration-200">
                 <div class="flex items-center gap-2 min-w-0">
-                    <button onclick="closeModal()" class="w-3.5 h-3.5 rounded-full bg-[#e9b6c2] hover:bg-white transition cursor-pointer shrink-0" title="Kapat"></button>
+                    <button type="button" onclick="closeModal()" class="w-3.5 h-3.5 rounded-full bg-[#e9b6c2] hover:bg-white transition cursor-pointer shrink-0" title="Kapat"></button>
                     <span class="w-3.5 h-3.5 rounded-full bg-[#dce7d0]/60 inline-block shrink-0"></span>
                     <span id="modalTitle" class="ml-2 font-mono-code text-xs sm:text-sm font-semibold tracking-tight truncate">
                         folder_name
                     </span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="navigateFolder(-1)" title="Önceki Klasör (Sol Ok)"
+                    <button type="button" onclick="navigateFolder(-1)" title="Önceki Klasör (Sol Ok)"
                         class="text-xs font-mono-code bg-white/15 hover:bg-white/25 px-2 py-1 rounded-lg transition cursor-pointer">
                         ◀
                     </button>
-                    <button onclick="navigateFolder(1)" title="Sonraki Klasör (Sağ Ok)"
+                    <button type="button" onclick="navigateFolder(1)" title="Sonraki Klasör (Sağ Ok)"
                         class="text-xs font-mono-code bg-white/15 hover:bg-white/25 px-2 py-1 rounded-lg transition cursor-pointer">
                         ▶
                     </button>
-                    <button onclick="closeModal()" class="ml-1 text-xs font-mono-code bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    <button type="button" onclick="closeModal()" class="ml-1 text-xs font-mono-code bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition cursor-pointer">
                         Kapat ✕
                     </button>
                 </div>
             </div>
 
+            <!-- Tabbed Folder Switcher Bar -->
             <div id="modalTabs" class="bg-[#f3efe9] border-b border-[#b8cca4]/60 px-3 py-2 flex items-center gap-1.5 overflow-x-auto retro-scroll"></div>
+
+            <!-- Modal Body Content -->
             <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto retro-scroll text-sm sm:text-base leading-relaxed text-[#2b1a1d]"></div>
         </div>
     </div>
 
+    <!-- TOAST MESSAGE BOX -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 transition-all duration-300 bg-[#6b1224] text-[#faf8f5] text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
         <span id="toastText">Kopyalandı!</span>
     </div>
@@ -492,6 +535,7 @@
         let activeFolderKey = null;
         const folderPhysicsRegistry = [];
 
+        // Folder window contents
         const folderContents = {
             about: {
                 shortName: "about me",
@@ -500,14 +544,22 @@
                 html: `
                     <div class="space-y-4">
                         <div class="flex items-center gap-3 pb-3 border-b border-[#e9b6c2]">
-                            <div class="w-11 h-11 rounded-xl bg-[#e9b6c2]/40 text-[#6b1224] flex items-center justify-center font-serif-title font-bold text-xl">D</div>
+                            <div class="w-11 h-11 rounded-xl bg-[#e9b6c2]/40 text-[#6b1224] flex items-center justify-center font-serif-title font-bold text-xl">
+                                D
+                            </div>
                             <div>
                                 <h3 class="font-bold text-lg text-[#6b1224]">Merhaba, ben Defne Durna!</h3>
                                 <p class="text-xs text-[#6e4730] font-medium">Selçuk Üniversitesi • Bilgisayar Mühendisliği (1. Sınıf)</p>
                             </div>
                         </div>
-                        <p>Teknolojiyi yalnızca kod yazmaktan ibaret görmeyen; kullanıcı deneyimi, estetik arayüz tasarımı ve gerçek problemlere çözüm üreten ürün geliştirme süreçlerine tutkuyla yaklaşan bir bilgisayar mühendisliği öğrencisiyim.</p>
-                        <p>Şu anda <strong>Modern Web Geliştirme (Frontend & Full-Stack)</strong>, algoritma temelleri ve yazılım mimarisi üzerine kendimi geliştiriyor; aynı zamanda üniversite topluluklarında rol alarak ekip çalışması ve organizasyon deneyimi kazanıyorum.</p>
+
+                        <p>
+                            Teknolojiyi yalnızca kod yazmaktan ibaret görmeyen; kullanıcı deneyimi, estetik arayüz tasarımı ve gerçek problemlere çözüm üreten ürün geliştirme süreçlerine tutkuyla yaklaşan bir bilgisayar mühendisliği öğrencisiyim.
+                        </p>
+                        <p>
+                            Şu anda <strong>Modern Web Geliştirme (Frontend & Full-Stack)</strong>, algoritma temelleri ve yazılım mimarisi üzerine kendimi geliştiriyor; aynı zamanda üniversite topluluklarında rol alarak ekip çalışması ve organizasyon deneyimi kazanıyorum.
+                        </p>
+
                         <div class="bg-[#dce7d0]/45 border border-[#b8cca4] rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5">
                             <div class="font-bold text-[#4a6125]">🎯 Odak Noktalarım</div>
                             <ul class="list-disc list-inside space-y-1 text-[#2b1a1d]">
@@ -526,29 +578,56 @@
                 html: `
                     <div class="space-y-4">
                         <p class="text-xs text-[#6e4730] font-mono-code">Toplam 3 öne çıkan proje listeleniyor:</p>
-                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4">
+
+                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4 hover:border-[#8da65c] transition">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h4 class="font-bold text-[#6b1224] text-base">1. Retro OS Kişisel Portfolyo</h4>
                                 <span class="text-[11px] font-mono-code bg-[#dce7d0] text-[#3e521d] px-2.5 py-0.5 rounded-full">Canlı</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">Klasik tekdüze şablonlar yerine etkileşimli bir masaüstü işletim sistemi deneyimi sunan, pötikare estetiğine sahip kişisel portfolyo arayüzü.</p>
+                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">
+                                Klasik tekdüze şablonlar yerine etkileşimli bir masaüstü işletim sistemi deneyimi sunan, pötikare estetiğine sahip kişisel portfolyo arayüzü.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">HTML5</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Tailwind CSS</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Vanilla JS</span>
+                            </div>
                             <div class="mt-3 pt-2.5 border-t border-gray-100 flex gap-3 text-xs font-semibold">
-                                <a href="https://github.com/defnay3/Defne-Durna-portfolio" target="_blank" class="text-[#6b1224] hover:underline">GitHub Reposu ↗</a>
+                                <a href="https://github.com/defnay3/Defne-Durna-portfolio" target="_blank" rel="noopener noreferrer" class="text-[#6b1224] hover:underline">GitHub Reposu ↗</a>
                             </div>
                         </div>
-                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4">
+
+                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4 hover:border-[#8da65c] transition">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h4 class="font-bold text-[#6b1224] text-base">2. Girişim & Yatırım Takip Platformu</h4>
                                 <span class="text-[11px] font-mono-code bg-[#e9b6c2]/50 text-[#6b1224] px-2.5 py-0.5 rounded-full">Geliştirme Aşamasında</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">Erken aşama girişimlerin yatırım turlarını, metriklerini ve yatırımcı eşleşmelerini tek bir sade panel üzerinden takip etmeyi sağlayan web uygulaması konsepti.</p>
+                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">
+                                Erken aşama girişimlerin yatırım turlarını, metriklerini ve yatırımcı eşleşmelerini tek bir sade panel üzerinden takip etmeyi sağlayan web uygulaması konsepti.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">JavaScript</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">React</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">UI/UX</span>
+                            </div>
                         </div>
-                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4">
+
+                        <div class="border border-[#b8cca4] bg-white rounded-xl p-4 hover:border-[#8da65c] transition">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h4 class="font-bold text-[#6b1224] text-base">3. Algoritma & Veri Yapıları Çalışma Deposu</h4>
                                 <span class="text-[11px] font-mono-code bg-[#dce7d0] text-[#3e521d] px-2.5 py-0.5 rounded-full">Açık Kaynak</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">C, C++ ve Python kullanarak çözdüğüm algoritma problemleri, bellek yönetimi pratikleri ve temel veri yapıları uygulamaları.</p>
+                            <p class="text-xs sm:text-sm text-[#4b3832] mt-1.5">
+                                C, C++ ve Python kullanarak çözdüğüm algoritma problemleri, bellek yönetimi pratikleri ve temel veri yapıları uygulamaları.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">C / C++</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Python</span>
+                                <span class="text-[11px] font-mono-code bg-[#faf8f5] border border-[#d88ca0] text-[#6b1224] px-2 py-0.5 rounded-md">Git</span>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-gray-100 flex gap-3 text-xs font-semibold">
+                                <a href="https://github.com/defnay3" target="_blank" rel="noopener noreferrer" class="text-[#6b1224] hover:underline">GitHub Profilim ↗</a>
+                            </div>
                         </div>
                     </div>
                 `
@@ -562,11 +641,23 @@
                         <div class="bg-[#241317] text-[#faf8f5] p-4 rounded-xl font-mono-code text-xs sm:text-sm overflow-x-auto leading-relaxed">
 <pre>{
   <span class="text-[#e9b6c2]">"student"</span>: <span class="text-[#dce7d0]">"Defne Durna"</span>,
-  <span class="text-[#e9b6c2]">"languages"</span>: [<span class="text-[#dce7d0]">"C"</span>, <span class="text-[#dce7d0]">"C++"</span>, <span class="text-[#dce7d0]">"Python"</span>, <span class="text-[#dce7d0]">"JavaScript (ES6+)"</span>],
-  <span class="text-[#e9b6c2]">"frontend"</span>: [<span class="text-[#dce7d0]">"HTML5"</span>, <span class="text-[#dce7d0]">"CSS3"</span>, <span class="text-[#dce7d0]">"Tailwind CSS"</span>, <span class="text-[#dce7d0]">"React"</span>],
-  <span class="text-[#e9b6c2]">"tools"</span>: [<span class="text-[#dce7d0]">"Git"</span>, <span class="text-[#dce7d0]">"GitHub"</span>, <span class="text-[#dce7d0]">"VS Code"</span>, <span class="text-[#dce7d0]">"Figma"</span>]
+  <span class="text-[#e9b6c2]">"languages"</span>: [
+    <span class="text-[#dce7d0]">"C"</span>, <span class="text-[#dce7d0]">"C++"</span>, <span class="text-[#dce7d0]">"Python"</span>, <span class="text-[#dce7d0]">"JavaScript (ES6+)"</span>
+  ],
+  <span class="text-[#e9b6c2]">"frontend"</span>: [
+    <span class="text-[#dce7d0]">"HTML5"</span>, <span class="text-[#dce7d0]">"CSS3"</span>, <span class="text-[#dce7d0]">"Tailwind CSS"</span>, <span class="text-[#dce7d0]">"React (Öğreniliyor)"</span>
+  ],
+  <span class="text-[#e9b6c2]">"tools_and_workflow"</span>: [
+    <span class="text-[#dce7d0]">"Git"</span>, <span class="text-[#dce7d0]">"GitHub"</span>, <span class="text-[#dce7d0]">"VS Code"</span>, <span class="text-[#dce7d0]">"Figma"</span>
+  ],
+  <span class="text-[#e9b6c2]">"soft_skills"</span>: [
+    <span class="text-[#dce7d0]">"Ekip İletişimi"</span>, <span class="text-[#dce7d0]">"Etkinlik Organizasyonu"</span>, <span class="text-[#dce7d0]">"Sunum"</span>
+  ]
 }</pre>
                         </div>
+                        <p class="text-xs text-[#6e4730]">
+                            * Yüzdelik barlar yerine proje geliştirdiğim ve düzenli pratik yaptığım teknolojileri listeliyorum.
+                        </p>
                     </div>
                 `
             },
@@ -581,7 +672,18 @@
                                 <h4 class="font-bold text-[#6e4730] text-base">Huawei Student Developer Group (HSD) Selçuk</h4>
                                 <span class="text-xs font-mono-code bg-[#6e4730] text-white px-2.5 py-0.5 rounded-full">Proje Komitesi • Core Team Member</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#3d291d] mt-2">HSD Selçuk Proje Komitesi'nde <strong>Core Team Member</strong> olarak görev alarak; öğrenci projelerinin fikir geliştirme süreçlerine dahil oluyor, teknik etkinlikler ve organizasyonlar için ekip koordinasyonuna katkı sağlıyorum.</p>
+                            <p class="text-xs sm:text-sm text-[#3d291d] mt-2">
+                                HSD Selçuk Proje Komitesi'nde <strong>Core Team Member</strong> olarak görev alarak; öğrenci projelerinin fikir geliştirme süreçlerine dahil oluyor, teknik etkinlikler ve hackathon organizasyonları için ekip koordinasyonuna katkı sağlıyorum.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-[#e9b6c2] rounded-xl p-4">
+                            <h4 class="font-bold text-[#6b1224] text-sm">Komitede Neler Yapıyorum?</h4>
+                            <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-[#4b3832]">
+                                <li>• Topluluk içi yazılım ve teknoloji projelerinin planlanması ve yürütülmesi</li>
+                                <li>• Farklı disiplinlerden geliştirici öğrencilerle ortak proje üretim kültürü oluşturma</li>
+                                <li>• Teknik atölye, seminer ve ekosistem etkinliklerinin organizasyon süreçleri</li>
+                            </ul>
                         </div>
                     </div>
                 `
@@ -595,22 +697,30 @@
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">🎭</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Tiyatro & Sahne Sanatları</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">Sahne arkası ve oyunculuk deneyimiyle yaratıcı ifade, empati ve ekip uyumu.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                Sahne arkası ve oyunculuk deneyimiyle yaratıcı ifade, empati ve ekip uyumu.
+                            </p>
                         </div>
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">🏐</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Voleybol</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">Takım ruhu, hızlı karar alma ve dinamik tempo benim için vazgeçilmez.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                Takım ruhu, hızlı karar alma ve dinamik tempo benim için vazgeçilmez.
+                            </p>
                         </div>
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">✨</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Etkinlik Organizasyonu</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">İnsanları bir araya getiren fikirleri planlamayı ve hayata geçirmeyi seviyorum.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                İnsanları bir araya getiren fikirleri planlamayı ve hayata geçirmeyi seviyorum.
+                            </p>
                         </div>
                         <div class="bg-white border border-[#b8cca4] p-3.5 rounded-xl">
                             <div class="text-xl mb-1">🌍</div>
                             <h4 class="font-bold text-[#6b1224] text-sm">Yabancı Dil & Kültür</h4>
-                            <p class="text-xs text-[#4b3832] mt-1">Global teknoloji kaynaklarını takip etmek ve yeni diller öğrenmek.</p>
+                            <p class="text-xs text-[#4b3832] mt-1">
+                                Global teknoloji kaynaklarını takip etmek ve yeni diller öğrenmek.
+                            </p>
                         </div>
                     </div>
                 `
@@ -620,19 +730,26 @@
                 title: "goals 2026 — 2026 Yol Haritam",
                 headerColor: "#c97b8e",
                 html: `
-                    <div class="space-y-2.5 text-xs sm:text-sm">
-                        <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
-                            <span><strong>Kişisel Portfolyo v2:</strong> Özgün retro OS tasarımını yayına almak ve projeleri düzenli güncellemek.</span>
-                        </label>
-                        <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
-                            <span><strong>Full-Stack Web Projesi:</strong> Gerçek veri tabanı bağlantılı uçtan uca bir web uygulamasını tamamlamak.</span>
-                        </label>
-                        <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
-                            <span><strong>Açık Kaynak & Hackathon:</strong> Hackathon'larda yer almak ve GitHub'da düzenli katkı sağlamak.</span>
-                        </label>
+                    <div class="space-y-3">
+                        <p class="text-xs font-mono-code text-[#6b1224]"># 2026 Mühendislik & Gelişim Hedefleri</p>
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
+                                <span><strong>Kişisel Portfolyo v2:</strong> Özgün retro OS tasarımını yayına almak ve projeleri düzenli güncellemek.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
+                                <span><strong>Full-Stack Web Projesi:</strong> Gerçek veri tabanı bağlantılı uçtan uca bir web uygulamasını tamamlamak.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
+                                <span><strong>Açık Kaynak & Hackathon:</strong> En az 2 hackathon'a katılmak ve GitHub'da düzenli katkı sağlamak.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-[#e9b6c2] cursor-pointer">
+                                <input type="checkbox" checked class="mt-1 accent-[#6b1224]">
+                                <span><strong>Algoritma & Veri Yapıları:</strong> C++ ve Python ile problem çözme pratiğini ileri seviyeye taşımak.</span>
+                            </label>
+                        </div>
                     </div>
                 `
             },
@@ -641,26 +758,68 @@
                 title: "contact me — İletişime Geç",
                 headerColor: "#6b1224",
                 html: `
-                    <div class="space-y-3">
-                        <a href="https://github.com/defnay3" target="_blank" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition">
-                            <div>
-                                <div class="font-bold text-sm text-[#2b1a1d]">GitHub</div>
-                                <div class="text-xs font-mono-code text-[#6e4730]">github.com/defnay3</div>
+                    <div class="space-y-4">
+                        <p class="text-sm text-[#4b3832]">
+                            Projeler, staj/ekip çalışmaları veya sadece tanışmak için bana aşağıdaki kanallardan ulaşabilirsin:
+                        </p>
+
+                        <div class="space-y-2.5">
+                            <a href="https://github.com/defnay3" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#6b1224] text-white flex items-center justify-center font-mono-code font-bold text-xs">GH</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d] group-hover:text-[#6b1224]">GitHub</div>
+                                        <div class="text-xs font-mono-code text-[#6e4730]">github.com/defnay3</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[#6b1224]">Ziyaret Et ↗</span>
+                            </a>
+
+                            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#8da65c] text-white flex items-center justify-center font-mono-code font-bold text-xs">IN</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d] group-hover:text-[#6b1224]">LinkedIn</div>
+                                        <div class="text-xs font-mono-code text-[#6e4730]">Defne Durna</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[#6b1224]">Bağlantı Kur ↗</span>
+                            </a>
+
+                            <a href="https://medium.com/@defnedilaydurna" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#b8cca4] hover:border-[#6b1224] transition group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#6e4730] text-white flex items-center justify-center font-mono-code font-bold text-xs">MD</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d] group-hover:text-[#6b1224]">Medium</div>
+                                        <div class="text-xs font-mono-code text-[#6e4730]">@defnedilaydurna</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[#6b1224]">Yazıları Oku ↗</span>
+                            </a>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#dce7d0]/50 border border-[#b8cca4]">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-lg bg-[#c97b8e] text-white flex items-center justify-center font-mono-code font-bold text-xs">@</span>
+                                    <div>
+                                        <div class="font-bold text-sm text-[#2b1a1d]">E-Posta</div>
+                                        <div class="text-xs font-mono-code text-[#4b3832]" id="emailText">defnedilaydurna@gmail.com</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyEmail()"
+                                    class="text-xs font-semibold bg-[#6b1224] text-[#faf8f5] px-3 py-1.5 rounded-lg hover:bg-[#520c1a] transition cursor-pointer">
+                                    Kopyala
+                                </button>
                             </div>
-                            <span class="text-xs font-semibold text-[#6b1224]">Ziyaret Et ↗</span>
-                        </a>
-                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#dce7d0]/50 border border-[#b8cca4]">
-                            <div>
-                                <div class="font-bold text-sm text-[#2b1a1d]">E-Posta</div>
-                                <div class="text-xs font-mono-code text-[#4b3832]" id="emailText">defnedilaydurna@gmail.com</div>
-                            </div>
-                            <button onclick="copyEmail()" class="text-xs font-semibold bg-[#6b1224] text-[#faf8f5] px-3 py-1.5 rounded-lg hover:bg-[#520c1a] transition cursor-pointer">Kopyala</button>
                         </div>
                     </div>
                 `
             }
         };
 
+        // Proportional stage scaling
         let userZoomMultiplier = 1;
         function updateStageScale() {
             const wrapper = document.getElementById('stageWrapper');
@@ -676,13 +835,14 @@
             wrapper.style.height = `${Math.round(STAGE_HEIGHT * finalScale)}px`;
         }
 
+        // Render modal quick-switch tabs
         function renderModalTabs(currentKey) {
             const tabsContainer = document.getElementById('modalTabs');
             tabsContainer.innerHTML = folderOrder.map(key => {
                 const item = folderContents[key];
                 const isActive = key === currentKey;
                 return `
-                    <button onclick="openFolder('${key}')"
+                    <button type="button" onclick="openFolder('${key}')"
                         class="px-2.5 py-1 rounded-lg font-mono-code text-[11px] whitespace-nowrap transition cursor-pointer ${
                             isActive
                                 ? 'bg-[#6b1224] text-[#faf8f5] font-semibold shadow-2xs'
@@ -694,6 +854,7 @@
             }).join('');
         }
 
+        // Open modal window for selected folder
         function openFolder(key) {
             const data = folderContents[key];
             if (!data) return;
@@ -708,9 +869,11 @@
             title.textContent = data.title;
             body.innerHTML = data.html;
             renderModalTabs(key);
+
             backdrop.classList.remove('hidden');
         }
 
+        // Previous / next folder navigation
         function navigateFolder(direction) {
             if (!activeFolderKey) return;
             const idx = folderOrder.indexOf(activeFolderKey);
@@ -718,15 +881,19 @@
             openFolder(folderOrder[nextIdx]);
         }
 
+        // Close modal helpers
         function closeModal() {
             activeFolderKey = null;
             document.getElementById('modalBackdrop').classList.add('hidden');
         }
 
         function closeModalOnBackdrop(e) {
-            if (e.target.id === 'modalBackdrop') closeModal();
+            if (e.target.id === 'modalBackdrop') {
+                closeModal();
+            }
         }
 
+        // Keyboard shortcuts (Escape, Left/Right arrows in modal, S to shuffle folders)
         document.addEventListener('keydown', (e) => {
             if (activeFolderKey) {
                 if (e.key === 'Escape') closeModal();
@@ -739,72 +906,54 @@
             }
         });
 
+        // Ice-skating drag, friction glide, wall/portrait bounce & click-to-open
         function initDraggableFolders() {
+            const stage = document.getElementById('desktopCanvas');
             const folders = document.querySelectorAll('.desktop-folder');
 
-            function spawnIceSparkleAtViewport(clientX, clientY) {
+            function spawnIceSparkle(stageX, stageY) {
                 const sparkle = document.createElement('div');
                 sparkle.className = 'ice-sparkle';
-                sparkle.style.left = `${clientX}px`;
-                sparkle.style.top = `${clientY}px`;
+                sparkle.style.left = `${stageX}px`;
+                sparkle.style.top = `${stageY}px`;
                 sparkle.innerHTML = `
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                         <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"
                               fill="#ffffff" stroke="#8da65c" stroke-width="1.5"/>
                     </svg>
                 `;
-                document.body.appendChild(sparkle);
+                stage.appendChild(sparkle);
                 setTimeout(() => sparkle.remove(), 660);
             }
 
-            function getCurrentScale() {
-                const availableWidth = window.innerWidth - 16;
-                const availableHeight = window.innerHeight - 135;
-                return Math.max(0.32, Math.min(1, availableWidth / STAGE_WIDTH, availableHeight / STAGE_HEIGHT) * userZoomMultiplier);
-            }
-
-            // Tüm görünür sayfa (viewport) sınırları
-            function getFullPageBounds(folder) {
-                const scale = getCurrentScale();
-                const rect = folder.getBoundingClientRect();
-                const baseRect = {
-                    left: rect.left - parseFloat(folder.dataset.dragX || 0) * scale,
-                    top: rect.top - parseFloat(folder.dataset.dragY || 0) * scale
-                };
-                const width = rect.width || (144 * scale);
-                const height = rect.height || (152 * scale);
+            function getBounceBounds(folder) {
+                const baseLeft = folder.offsetLeft;
+                const baseTop = folder.offsetTop;
+                const width = folder.offsetWidth || 144;
+                const height = folder.offsetHeight || 152;
                 const margin = 12;
 
                 return {
-                    minX: (margin - baseRect.left) / scale,
-                    maxX: (window.innerWidth - width - margin - baseRect.left) / scale,
-                    minY: (margin - baseRect.top) / scale,
-                    maxY: (window.innerHeight - height - margin - baseRect.top) / scale
+                    minX: margin - baseLeft,
+                    maxX: (STAGE_WIDTH - width - margin) - baseLeft,
+                    minY: margin - baseTop,
+                    maxY: (STAGE_HEIGHT - height - margin) - baseTop
                 };
             }
 
-            function avoidCenterPortraitFullPage(folder, curX, curY) {
-                const scale = getCurrentScale();
-                const rect = folder.getBoundingClientRect();
-                const width = rect.width || (144 * scale);
-                const height = rect.height || (152 * scale);
-                const baseLeft = rect.left - parseFloat(folder.dataset.dragX || 0) * scale;
-                const baseTop = rect.top - parseFloat(folder.dataset.dragY || 0) * scale;
-
-                const left = baseLeft + curX * scale;
-                const top = baseTop + curY * scale;
+            // Prevent overlapping the centered portrait card zone
+            function avoidCenterPortrait(folder, curX, curY) {
+                const width = folder.offsetWidth || 144;
+                const height = folder.offsetHeight || 152;
+                const left = folder.offsetLeft + curX;
+                const top = folder.offsetTop + curY;
                 const right = left + width;
                 const bottom = top + height;
 
-                const portraitEl = document.querySelector('.center-portrait');
-                if (!portraitEl) return { x: curX, y: curY, bounced: false };
-                const pRect = portraitEl.getBoundingClientRect();
-                const pad = 16;
-
-                const centerLeft = pRect.left - pad;
-                const centerRight = pRect.right + pad;
-                const centerTop = pRect.top - pad;
-                const centerBottom = pRect.bottom + pad;
+                const centerLeft = STAGE_WIDTH / 2 - 205;
+                const centerRight = STAGE_WIDTH / 2 + 205;
+                const centerTop = STAGE_HEIGHT / 2 - 220;
+                const centerBottom = STAGE_HEIGHT / 2 + 245;
 
                 const overlaps =
                     right > centerLeft &&
@@ -820,10 +969,10 @@
                 const penBottom = centerBottom - top;
                 const minPen = Math.min(penLeft, penRight, penTop, penBottom);
 
-                if (minPen === penLeft) return { x: curX - penLeft / scale, y: curY, axis: 'x', bounced: true };
-                if (minPen === penRight) return { x: curX + penRight / scale, y: curY, axis: 'x', bounced: true };
-                if (minPen === penTop) return { x: curX, y: curY - penTop / scale, axis: 'y', bounced: true };
-                return { x: curX, y: curY + penBottom / scale, axis: 'y', bounced: true };
+                if (minPen === penLeft) return { x: curX - penLeft, y: curY, axis: 'x', bounced: true };
+                if (minPen === penRight) return { x: curX + penRight, y: curY, axis: 'x', bounced: true };
+                if (minPen === penTop) return { x: curX, y: curY - penTop, axis: 'y', bounced: true };
+                return { x: curX, y: curY + penBottom, axis: 'y', bounced: true };
             }
 
             folders.forEach(folder => {
@@ -841,6 +990,12 @@
                 let vy = 0;
                 let glideRafId = null;
                 let frameCounter = 0;
+
+                function getCurrentScale() {
+                    const availableWidth = window.innerWidth - 16;
+                    const availableHeight = window.innerHeight - 135;
+                    return Math.max(0.32, Math.min(1, availableWidth / STAGE_WIDTH, availableHeight / STAGE_HEIGHT) * userZoomMultiplier);
+                }
 
                 function stopGlide() {
                     if (glideRafId) {
@@ -871,7 +1026,7 @@
                     function step() {
                         let curX = parseFloat(folder.dataset.dragX || 0);
                         let curY = parseFloat(folder.dataset.dragY || 0);
-                        const bounds = getFullPageBounds(folder);
+                        const bounds = getBounceBounds(folder);
 
                         curX += vx;
                         curY += vy;
@@ -879,20 +1034,24 @@
                         if (curX < bounds.minX) {
                             curX = bounds.minX;
                             vx = Math.abs(vx) * restitution;
+                            spawnIceSparkle(folder.offsetLeft + curX + 24, folder.offsetTop + curY + 60);
                         } else if (curX > bounds.maxX) {
                             curX = bounds.maxX;
                             vx = -Math.abs(vx) * restitution;
+                            spawnIceSparkle(folder.offsetLeft + curX + 115, folder.offsetTop + curY + 60);
                         }
 
                         if (curY < bounds.minY) {
                             curY = bounds.minY;
                             vy = Math.abs(vy) * restitution;
+                            spawnIceSparkle(folder.offsetLeft + curX + 70, folder.offsetTop + curY + 24);
                         } else if (curY > bounds.maxY) {
                             curY = bounds.maxY;
                             vy = -Math.abs(vy) * restitution;
+                            spawnIceSparkle(folder.offsetLeft + curX + 70, folder.offsetTop + curY + 115);
                         }
 
-                        const centerCheck = avoidCenterPortraitFullPage(folder, curX, curY);
+                        const centerCheck = avoidCenterPortrait(folder, curX, curY);
                         if (centerCheck.bounced) {
                             curX = Math.max(bounds.minX, Math.min(bounds.maxX, centerCheck.x));
                             curY = Math.max(bounds.minY, Math.min(bounds.maxY, centerCheck.y));
@@ -912,10 +1071,9 @@
                         frameCounter++;
                         const currentSpeed = Math.hypot(vx, vy);
                         if (frameCounter % 3 === 0 && currentSpeed > 2.2) {
-                            const r = folder.getBoundingClientRect();
-                            spawnIceSparkleAtViewport(
-                                r.left + r.width * 0.5 + (Math.random() - 0.5) * 28,
-                                r.top + r.height * 0.75 + (Math.random() - 0.5) * 12
+                            spawnIceSparkle(
+                                folder.offsetLeft + curX + 72 + (Math.random() - 0.5) * 34,
+                                folder.offsetTop + curY + 95 + (Math.random() - 0.5) * 16
                             );
                         }
 
@@ -934,9 +1092,7 @@
                     el: folder,
                     stopGlide,
                     startIceGlide,
-                    getFullPageBounds,
-                    avoidCenterPortraitFullPage,
-                    getCurrentScale
+                    getBounceBounds
                 });
 
                 folder.addEventListener('pointerdown', (e) => {
@@ -1020,42 +1176,33 @@
             });
         }
 
-        // Tüm sayfa (viewport) boyunca klasörleri dağıtıp buz pateni hızıyla kaydırma
+        // Shuffle all folders across the stage with ice-skating momentum
         function shuffleFolders() {
             if (!folderPhysicsRegistry.length) return;
 
-            const portraitEl = document.querySelector('.center-portrait');
-            const pRect = portraitEl ? portraitEl.getBoundingClientRect() : null;
-            const pad = 18;
-
             folderPhysicsRegistry.forEach((item, idx) => {
                 item.stopGlide();
-                const scale = item.getCurrentScale();
-                const bounds = item.getFullPageBounds(item.el);
-                const rect = item.el.getBoundingClientRect();
-                const width = rect.width || (144 * scale);
-                const height = rect.height || (152 * scale);
-                const baseLeft = rect.left - parseFloat(item.el.dataset.dragX || 0) * scale;
-                const baseTop = rect.top - parseFloat(item.el.dataset.dragY || 0) * scale;
+                const bounds = item.getBounceBounds(item.el);
+                const width = item.el.offsetWidth || 144;
+                const height = item.el.offsetHeight || 152;
 
                 let targetX = 0;
                 let targetY = 0;
                 let safe = false;
 
-                for (let attempt = 0; attempt < 30; attempt++) {
-                    const randVpLeft = 16 + Math.random() * Math.max(40, window.innerWidth - width - 32);
-                    const randVpTop = 16 + Math.random() * Math.max(40, window.innerHeight - height - 32);
+                for (let attempt = 0; attempt < 25; attempt++) {
+                    const randLeft = 20 + Math.random() * (STAGE_WIDTH - width - 40);
+                    const randTop = 20 + Math.random() * (STAGE_HEIGHT - height - 40);
+                    const candX = randLeft - item.el.offsetLeft;
+                    const candY = randTop - item.el.offsetTop;
 
-                    const overlapsCenter = pRect ? (
-                        randVpLeft + width > pRect.left - pad &&
-                        randVpLeft < pRect.right + pad &&
-                        randVpTop + height > pRect.top - pad &&
-                        randVpTop < pRect.bottom + pad
-                    ) : false;
+                    const overlapsCenter =
+                        randLeft + width > STAGE_WIDTH / 2 - 205 &&
+                        randLeft < STAGE_WIDTH / 2 + 205 &&
+                        randTop + height > STAGE_HEIGHT / 2 - 220 &&
+                        randTop < STAGE_HEIGHT / 2 + 245;
 
                     if (!overlapsCenter) {
-                        const candX = (randVpLeft - baseLeft) / scale;
-                        const candY = (randVpTop - baseTop) / scale;
                         targetX = Math.max(bounds.minX, Math.min(bounds.maxX, candX));
                         targetY = Math.max(bounds.minY, Math.min(bounds.maxY, candY));
                         safe = true;
@@ -1064,15 +1211,11 @@
                 }
 
                 if (!safe) {
-                    const fallbackLeft = idx % 2 === 0 ? 20 : Math.max(20, window.innerWidth - width - 20);
-                    const fallbackTop = 24 + ((idx * 115) % Math.max(80, window.innerHeight - height - 40));
-                    targetX = Math.max(bounds.minX, Math.min(bounds.maxX, (fallbackLeft - baseLeft) / scale));
-                    targetY = Math.max(bounds.minY, Math.min(bounds.maxY, (fallbackTop - baseTop) / scale));
+                    const fallbackLeft = idx % 2 === 0 ? 32 : STAGE_WIDTH - width - 32;
+                    const fallbackTop = 36 + ((idx * 105) % (STAGE_HEIGHT - height - 60));
+                    targetX = Math.max(bounds.minX, Math.min(bounds.maxX, fallbackLeft - item.el.offsetLeft));
+                    targetY = Math.max(bounds.minY, Math.min(bounds.maxY, fallbackTop - item.el.offsetTop));
                 }
-
-                const checked = item.avoidCenterPortraitFullPage(item.el, targetX, targetY);
-                targetX = Math.max(bounds.minX, Math.min(bounds.maxX, checked.x));
-                targetY = Math.max(bounds.minY, Math.min(bounds.maxY, checked.y));
 
                 item.el.dataset.dragX = targetX;
                 item.el.dataset.dragY = targetY;
@@ -1086,9 +1229,10 @@
                 item.startIceGlide(pushVx, pushVy);
             });
 
-            showToast('Tüm dosyalar sayfa genelinde karıştırıldı! 🔀');
+            showToast('Tüm dosyalar karıştırıldı! 🔀');
         }
 
+        // Toast helper
         function showToast(msg) {
             const toast = document.getElementById('toast');
             const toastText = document.getElementById('toastText');
@@ -1099,6 +1243,7 @@
             }, 2600);
         }
 
+        // Clipboard helper
         function copyToClipboard(text, successMsg) {
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
@@ -1122,6 +1267,7 @@
             copyToClipboard(email, 'E-posta adresi panoya kopyalandı!');
         }
 
+        // Zoom & desktop reset controls
         function adjustZoom(delta) {
             userZoomMultiplier = Math.min(1.2, Math.max(0.8, +(userZoomMultiplier + delta).toFixed(2)));
             updateStageScale();
@@ -1143,6 +1289,7 @@
             showToast('Masaüstü düzeni sıfırlandı.');
         }
 
+        // Enlarged corner sticker illustrations
         const leftStickers = {
             ribbon: {
                 name: 'Kurdele',
@@ -1306,12 +1453,15 @@
             currentLeftSticker = leftKey;
             currentRightSticker = rightKey;
             renderStickers('both');
-            if (!silent) showToast('Çıkartma kombinasyonu uygulandı!');
+            if (!silent) {
+                showToast('Çıkartma kombinasyonu uygulandı!');
+            }
         }
 
         function toggleStickerPalette(e) {
             e.stopPropagation();
-            document.getElementById('stickerPalette').classList.toggle('hidden');
+            const palette = document.getElementById('stickerPalette');
+            palette.classList.toggle('hidden');
         }
 
         function closeStickerPalette() {
@@ -1319,8 +1469,11 @@
             if (palette) palette.classList.add('hidden');
         }
 
-        document.addEventListener('click', () => closeStickerPalette());
+        document.addEventListener('click', () => {
+            closeStickerPalette();
+        });
 
+        // Live clock updater
         function updateClock() {
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
