@@ -353,4 +353,784 @@
 
     .folder-label {
       margin-top: 6px;
-      padding: 1
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--ink);
+      background: rgba(255, 253, 249, 0.78);
+      border-radius: 3px;
+      max-width: 126px;
+      word-break: break-word;
+    }
+
+    .os-folder.selected .folder-label {
+      background: var(--berry);
+      color: #fffdf9;
+    }
+
+    .os-folder.selected .folder-icon-wrap {
+      filter: drop-shadow(0 0 6px rgba(136, 28, 46, 0.45));
+    }
+
+    /* Ice skate trail particles */
+    .ice-sparkle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      pointer-events: none;
+      z-index: 8;
+      transform: rotate(45deg);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(136, 28, 46, 0.35);
+      animation: sparkleFade 0.55s ease-out forwards;
+    }
+
+    @keyframes sparkleFade {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) rotate(135deg) scale(0.2); }
+    }
+
+    /* Placed Stickers */
+    .placed-sticker {
+      position: absolute;
+      z-index: 12;
+      font-size: 28px;
+      cursor: grab;
+      filter: drop-shadow(2px 3px 0 rgba(44, 36, 32, 0.18));
+      transition: transform 0.12s ease;
+    }
+
+    .placed-sticker:hover {
+      transform: scale(1.12);
+    }
+
+    .placed-sticker:active {
+      cursor: grabbing;
+    }
+
+    /* Info Modal Window */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 36, 32, 0.36);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 520px;
+      background: var(--window-bg);
+      border: 2.5px solid var(--border-dark);
+      box-shadow: 8px 8px 0 rgba(44, 36, 32, 0.32);
+      border-radius: 4px;
+      overflow: hidden;
+      animation: popIn 0.16s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-bar {
+      background: var(--bar-olive);
+      border-bottom: 2px solid var(--border-dark);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .close-btn {
+      background: #fffdf9;
+      border: 1.5px solid var(--border-dark);
+      width: 24px;
+      height: 24px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: #f2dede;
+    }
+
+    .modal-body {
+      padding: 18px 20px 22px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .modal-body h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--berry);
+      line-height: 1.1;
+    }
+
+    .modal-body ul {
+      margin: 8px 0 14px;
+      padding-left: 18px;
+    }
+
+    .modal-body li {
+      margin-bottom: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border-dark);
+      background: #f6f1e6;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .contact-card {
+      border: 1.5px solid var(--border-dark);
+      background: #faf6ed;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      background: var(--berry);
+      color: #fffdf9;
+      border: 1.5px solid var(--border-dark);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--berry-deep);
+    }
+
+    @media (max-width: 900px) {
+      .desktop-stage {
+        min-height: 820px;
+      }
+      .portrait-frame {
+        width: 210px;
+        height: 270px;
+      }
+      .nameplate {
+        font-size: 38px;
+      }
+      .os-folder {
+        width: 96px;
+      }
+      .folder-icon-wrap {
+        width: 68px;
+        height: 48px;
+      }
+      .folder-tab {
+        width: 26px;
+        height: 10px;
+      }
+      .folder-body {
+        top: 8px;
+        width: 68px;
+        height: 40px;
+      }
+      .folder-label {
+        font-size: 10.5px;
+        max-width: 102px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="os-shell">
+    <div class="retro-window main-window">
+      <div class="title-bar">
+        <div class="traffic-lights">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="win-controls">
+          <button type="button" class="win-btn" id="resetLayoutBtn" title="Klasörleri ilk konumuna döndür">↻ sıfırla</button>
+          <button type="button" class="win-btn" id="helpBtn" title="Nasıl kullanılır?">? yardım</button>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="doc-title">defne_durna.portfolio_os</div>
+        <div class="doc-sub">2026 • klasörü kaydır veya çift tıkla</div>
+      </div>
+
+      <div class="sticker-bar">
+        <span class="sticker-bar-label">çıkartma ekle:</span>
+        <button type="button" class="sticker-chip" data-sticker="🎀">🎀 fiyonk</button>
+        <button type="button" class="sticker-chip" data-sticker="⛸️">⛸️ paten</button>
+        <button type="button" class="sticker-chip" data-sticker="✨">✨ ışıltı</button>
+        <button type="button" class="sticker-chip" data-sticker="💻">💻 kod</button>
+        <button type="button" class="sticker-chip" data-sticker="🍒">🍒 kiraz</button>
+        <button type="button" class="sticker-chip" id="clearStickersBtn">✕ temizle</button>
+      </div>
+
+      <div class="desktop-stage" id="desktopStage">
+        <!-- Center Portrait Showcase -->
+        <div class="center-showcase" id="centerShowcase">
+          <svg class="coquette-bow" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 27C27 12 9 10 8 23C7 34 22 36 38 29Z" fill="#e89cb2" stroke="#2c2420" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M42 27C53 12 71 10 72 23C73 34 58 36 42 29Z" fill="#e89cb2" stroke="#2c2420" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M37 31L25 50L33 47L39 33Z" fill="#d9829b" stroke="#2c2420" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M43 31L55 50L47 47L41 33Z" fill="#d9829b" stroke="#2c2420" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="35" y="23" width="10" height="9" rx="3" fill="#c96885" stroke="#2c2420" stroke-width="2.2"/>
+          </svg>
+
+          <div class="portrait-frame">
+            <div class="portrait-box">
+              <img
+                id="profileImage"
+                src="./profil.jpg"
+                alt="Defne Durna"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; text-align:center; font-size:12px; color:#5f564f;">
+                <span>./profil.jpg</span>
+                <span style="margin-top:4px; font-size:11px;">Görseli index.html ile aynı klasöre profil.jpg adıyla ekle</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nameplate">defne durna</div>
+          <div class="role-tag">bilgisayar mühendisliği • hsd selçuk</div>
+        </div>
+
+        <!-- Draggable Folders -->
+        <div class="os-folder folder-rose" data-key="about" style="left: 16%; top: 7%;">
+          <div class="folder-icon-wrap">
+            <div class="folder-tab"></div>
+            <div class="folder-body"></div>
+          </div>
+          <div class="folder-label">about me</div>
+        </div>
+
+        <div class="os-folder folder-sage" data-key="projects" style="left: 73%; top: 9%;">
+          <div class="folder-icon-wrap">
+            <div class="folder-tab"></div>
+            <div class="folder-body"></div>
+          </div>
+          <div class="folder-label">projects</div>
+        </div>
+
+        <div class="os-folder folder-berry" data-key="stack" style="left: 5%; top: 28%;">
+          <div class="folder-icon-wrap">
+            <div class="folder-tab"></div>
+            <div class="folder-body"></div>
+          </div>
+          <div class="folder-label">tech stack</div>
+        </div>
+
+        <div class="os-folder folder-sage" data-key="hobbies" style="left: 6%; top: 53%;">
+          <div class="folder-icon-wrap">
+            <div class="folder-tab"></div>
+            <div class="folder-body"></div>
+          </div>
+          <div class="folder-label">hobbies extra</div>
+        </div>
+
+        <div class="os-folder folder-blush" data-key="goals" style="left: 11%; top: 76%;">
+          <div class="folder-icon-wrap">
+            <div class="folder-tab"></div>
+            <div class="folder-body"></div>
+          </div>
+          <div class="folder-label">goals 2026</div>
+        </div>
+
+        <div class="os-folder folder-mocha" data-key="community" style="left: 82%; top: 44%;">
+          <div class="folder-icon-wrap">
+            <div class="folder-tab"></div>
+            <div class="folder-body"></div>
+          </div>
+          <div class="folder-label">community exp</div>
+        </div>
+
+        <div class="os-folder folder-rose" data-key="contact" style="left: 78%; top: 73%;">
+          <div class="folder-icon-wrap">
+            <div class="folder-tab"></div>
+            <div class="folder-body"></div>
+          </div>
+          <div class="folder-label">contact me</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-window" role="dialog" aria-modal="true">
+      <div class="modal-bar">
+        <span class="modal-title" id="modalTitle">window.exe</span>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const FOLDER_CONTENT = {
+      about: {
+        title: 'about_me.txt',
+        heading: 'Merhaba, ben Defne Durna',
+        html: `
+          <p>Selçuk Üniversitesi Teknoloji Fakültesi Bilgisayar Mühendisliği öğrencisiyim. Yazılım geliştirme, ürün kurgulama ve topluluk projelerinde aktif rol alıyorum.</p>
+          <ul>
+            <li><strong>Odak:</strong> Web geliştirme, arayüz tasarımı ve üretken yapay zeka destekli projeler</li>
+            <li><strong>Yaklaşım:</strong> Estetik detaylarla sağlam mühendislik pratiğini birleştirmek</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">Bilgisayar Mühendisliği</span>
+            <span class="pill">Retro OS UI</span>
+            <span class="pill">2026</span>
+          </div>
+        `
+      },
+      projects: {
+        title: 'projects.dir',
+        heading: 'Öne Çıkan Projeler',
+        html: `
+          <ul>
+            <li><strong>Startup Yatırım Turu Takip Platformu:</strong> Erken aşama girişim turlarını ve yatırımcı verilerini düzenleyen web konsepti.</li>
+            <li><strong>Kadın Yatırımcı Odaklı Topluluk Ağı:</strong> Kadın girişimci ve yatırımcıları buluşturan arayüz ve veri yapısı tasarımı.</li>
+            <li><strong>Retro OS İnteraktif Portfolyo:</strong> Buz pateni sürtünme fiziği ve çıkartma katmanı içeren kişisel masaüstü deneyimi.</li>
+          </ul>
+        `
+      },
+      stack: {
+        title: 'tech_stack.cfg',
+        heading: 'Teknoloji & Araçlar',
+        html: `
+          <p>Yeni teknolojileri hızla öğrenip proje ihtiyaçlarına göre bir araya getirmeyi seviyorum:</p>
+          <div class="pill-row">
+            <span class="pill">HTML5 & CSS3</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Frontend & UI</span>
+            <span class="pill">Cloud Databases</span>
+            <span class="pill">Prompt Design</span>
+            <span class="pill">Git & GitHub</span>
+          </div>
+        `
+      },
+      hobbies: {
+        title: 'hobbies_extra.log',
+        heading: 'Sahne, Spor ve İlgi Alanları',
+        html: `
+          <ul>
+            <li><strong>Voleybol & Sahne Sanatları:</strong> Takım ruhu, sahne hakimiyeti ve etkinlik organizasyonu geçmişi</li>
+            <li><strong>Sunum & Topluluk:</strong> Etkinlik sunuculuğu, içerik üretimi ve sosyal medya yönetimi</li>
+            <li><strong>Yabancı Dil:</strong> İngilizce okuma, kelime ve gramer pratikleri</li>
+          </ul>
+        `
+      },
+      goals: {
+        title: 'goals_2026.todo',
+        heading: '2026 Hedefleri',
+        html: `
+          <ul>
+            <li>Bilgisayar mühendisliği temel derslerinde ve projelerinde istikrarlı ilerleme</li>
+            <li>Açık kaynak ve topluluk projelerinde daha fazla üretim ve kod katkısı</li>
+            <li>Staj ve teknik ekiplerde gerçek dünya ürün geliştirme deneyimi</li>
+          </ul>
+        `
+      },
+      community: {
+        title: 'community_exp.md',
+        heading: 'Topluluk Deneyimi',
+        html: `
+          <p><strong>Huawei Student Developer Group (HSD) Selçuk</strong> — <em>Proje Komitesi Core Team Member</em></p>
+          <ul>
+            <li>Öğrenci geliştirici topluluğu içinde proje fikirlerinin geliştirilmesi ve koordinasyonu</li>
+            <li>Teknik etkinlikler, atölyeler ve ekip içi üretim süreçlerinde aktif katkı</li>
+          </ul>
+        `
+      },
+      contact: {
+        title: 'contact_me.sh',
+        heading: 'İletişim',
+        html: `
+          <p>Projeler, iş birlikleri veya topluluk etkinlikleri için benimle iletişime geçebilirsin:</p>
+          <div class="contact-card">
+            <div>
+              <div style="font-size:11px; color:#5f564f;">E-posta</div>
+              <strong>defnedilaydurna@gmail.com</strong>
+            </div>
+            <button type="button" class="copy-btn" data-copy="defnedilaydurna@gmail.com">Kopyala</button>
+          </div>
+          <div class="contact-card">
+            <div>
+              <div style="font-size:11px; color:#5f564f;">Yazılar & Notlar</div>
+              <strong>Medium</strong>
+            </div>
+            <span class="pill">@defnedurna</span>
+          </div>
+        `
+      },
+      help: {
+        title: 'readme.txt',
+        heading: 'Nasıl Kullanılır?',
+        html: `
+          <ul>
+            <li><strong>Kaydır:</strong> Klasörleri tutup fırlattığında buz pateni gibi kayıp yumuşakça yavaşlar.</li>
+            <li><strong>Aç:</strong> Herhangi bir klasöre <strong>çift tıklayarak</strong> içindeki bilgileri pencere olarak açabilirsin.</li>
+            <li><strong>Çıkartma Ekle:</strong> Üstteki çıkartma butonlarına tıklayarak ekrana çıkartma bırakabilir ve sürükleyebilirsin.</li>
+            <li><strong>Sıfırla:</strong> Sağ üstteki <strong>↻ sıfırla</strong> butonuyla klasörleri ilk yerlerine döndürebilirsin.</li>
+          </ul>
+        `
+      }
+    };
+
+    const stage = document.getElementById('desktopStage');
+    const folders = Array.from(document.querySelectorAll('.os-folder'));
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const resetLayoutBtn = document.getElementById('resetLayoutBtn');
+    const helpBtn = document.getElementById('helpBtn');
+    const clearStickersBtn = document.getElementById('clearStickersBtn');
+
+    function openModal(key) {
+      const data = FOLDER_CONTENT[key];
+      if (!data) return;
+      modalTitle.textContent = data.title;
+      modalBody.innerHTML = `<h3>${data.heading}</h3>${data.html}`;
+      modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+
+      const copyBtn = modalBody.querySelector('.copy-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const text = copyBtn.getAttribute('data-copy');
+          navigator.clipboard?.writeText(text).then(() => {
+            copyBtn.textContent = 'Kopyalandı!';
+            setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, 1400);
+          }).catch(() => {
+            copyBtn.textContent = text;
+          });
+        });
+      }
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+    helpBtn.addEventListener('click', () => openModal('help'));
+
+    // Ice skate physics state per folder
+    const folderStates = new Map();
+
+    function initFolderPositions() {
+      const stageRect = stage.getBoundingClientRect();
+      folders.forEach((folder) => {
+        const leftPct = parseFloat(folder.style.left) || 10;
+        const topPct = parseFloat(folder.style.top) || 10;
+        const x = (leftPct / 100) * stageRect.width;
+        const y = (topPct / 100) * stageRect.height;
+
+        const state = {
+          el: folder,
+          x,
+          y,
+          vx: 0,
+          vy: 0,
+          dragging: false,
+          pointerId: null,
+          offsetX: 0,
+          offsetY: 0,
+          lastPointerX: 0,
+          lastPointerY: 0,
+          lastMoveTime: 0,
+          movedDistance: 0,
+          sparkleAccum: 0
+        };
+
+        folderStates.set(folder, state);
+        folder.style.left = `${x}px`;
+        folder.style.top = `${y}px`;
+        folder.style.transform = 'rotate(0deg)';
+      });
+    }
+
+    function spawnSparkle(x, y) {
+      const dot = document.createElement('span');
+      dot.className = 'ice-sparkle';
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+      stage.appendChild(dot);
+      setTimeout(() => dot.remove(), 550);
+    }
+
+    folders.forEach((folder) => {
+      folder.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+
+        folders.forEach((f) => f.classList.remove('selected'));
+        folder.classList.add('selected');
+
+        const st = folderStates.get(folder);
+        const stageRect = stage.getBoundingClientRect();
+        const pointerX = e.clientX - stageRect.left;
+        const pointerY = e.clientY - stageRect.top;
+
+        st.dragging = true;
+        st.pointerId = e.pointerId;
+        st.vx = 0;
+        st.vy = 0;
+        st.offsetX = pointerX - st.x;
+        st.offsetY = pointerY - st.y;
+        st.lastPointerX = pointerX;
+        st.lastPointerY = pointerY;
+        st.lastMoveTime = performance.now();
+        st.movedDistance = 0;
+
+        folder.setPointerCapture(e.pointerId);
+        folder.classList.add('dragging');
+      });
+
+      folder.addEventListener('pointermove', (e) => {
+        const st = folderStates.get(folder);
+        if (!st || !st.dragging || st.pointerId !== e.pointerId) return;
+
+        const stageRect = stage.getBoundingClientRect();
+        const pointerX = e.clientX - stageRect.left;
+        const pointerY = e.clientY - stageRect.top;
+        const now = performance.now();
+        const dt = Math.max(now - st.lastMoveTime, 8);
+
+        const nextX = pointerX - st.offsetX;
+        const nextY = pointerY - st.offsetY;
+
+        const dx = nextX - st.x;
+        const dy = nextY - st.y;
+        st.movedDistance += Math.hypot(dx, dy);
+
+        // Velocity in px per frame (~16.67ms)
+        const instVx = (dx / dt) * 16.67;
+        const instVy = (dy / dt) * 16.67;
+        st.vx = st.vx * 0.35 + instVx * 0.65;
+        st.vy = st.vy * 0.35 + instVy * 0.65;
+
+        st.x = nextX;
+        st.y = nextY;
+        st.lastPointerX = pointerX;
+        st.lastPointerY = pointerY;
+        st.lastMoveTime = now;
+
+        const tilt = Math.max(-10, Math.min(10, st.vx * 0.45));
+        folder.style.left = `${st.x}px`;
+        folder.style.top = `${st.y}px`;
+        folder.style.transform = `rotate(${tilt.toFixed(1)}deg)`;
+
+        st.sparkleAccum += Math.hypot(dx, dy);
+        if (st.sparkleAccum > 24) {
+          st.sparkleAccum = 0;
+          spawnSparkle(st.x + folder.offsetWidth * 0.5, st.y + folder.offsetHeight * 0.65);
+        }
+      });
+
+      const endDrag = (e) => {
+        const st = folderStates.get(folder);
+        if (!st || !st.dragging) return;
+        st.dragging = false;
+        st.pointerId = null;
+        folder.classList.remove('dragging');
+        if (folder.hasPointerCapture?.(e.pointerId)) {
+          folder.releasePointerCapture(e.pointerId);
+        }
+
+        // Boost glide slightly like ice skating
+        st.vx = Math.max(-28, Math.min(28, st.vx * 1.15));
+        st.vy = Math.max(-28, Math.min(28, st.vy * 1.15));
+      };
+
+      folder.addEventListener('pointerup', endDrag);
+      folder.addEventListener('pointercancel', endDrag);
+
+      folder.addEventListener('dblclick', () => {
+        const key = folder.getAttribute('data-key');
+        openModal(key);
+      });
+    });
+
+    // Physics loop for smooth ice gliding & wall bounce
+    function stepIcePhysics() {
+      const stageRect = stage.getBoundingClientRect();
+      const maxW = stageRect.width;
+      const maxH = stageRect.height;
+
+      folderStates.forEach((st) => {
+        if (st.dragging) return;
+
+        const w = st.el.offsetWidth || 110;
+        const h = st.el.offsetHeight || 86;
+        const speed = Math.hypot(st.vx, st.vy);
+
+        if (speed > 0.08) {
+          st.x += st.vx;
+          st.y += st.vy;
+
+          // Low ice friction
+          st.vx *= 0.962;
+          st.vy *= 0.962;
+
+          // Bounce off stage walls softly
+          if (st.x < 6) {
+            st.x = 6;
+            st.vx = Math.abs(st.vx) * 0.65;
+          } else if (st.x + w > maxW - 6) {
+            st.x = maxW - 6 - w;
+            st.vx = -Math.abs(st.vx) * 0.65;
+          }
+
+          if (st.y < 6) {
+            st.y = 6;
+            st.vy = Math.abs(st.vy) * 0.65;
+          } else if (st.y + h > maxH - 6) {
+            st.y = maxH - 6 - h;
+            st.vy = -Math.abs(st.vy) * 0.65;
+          }
+
+          const tilt = Math.max(-12, Math.min(12, st.vx * 0.55));
+          st.el.style.left = `${st.x}px`;
+          st.el.style.top = `${st.y}px`;
+          st.el.style.transform = `rotate(${tilt.toFixed(1)}deg)`;
+
+          if (speed > 3.2 && Math.random() < 0.35) {
+            spawnSparkle(st.x + w * 0.5, st.y + h * 0.7);
+          }
+        } else if (speed > 0) {
+          st.vx = 0;
+          st.vy = 0;
+          st.el.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      requestAnimationFrame(stepIcePhysics);
+    }
+
+    // Stickers logic
+    document.querySelectorAll('.sticker-chip[data-sticker]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const emoji = chip.getAttribute('data-sticker');
+        const sticker = document.createElement('div');
+        sticker.className = 'placed-sticker';
+        sticker.textContent = emoji;
+
+        const rect = stage.getBoundingClientRect();
+        const sx = 40 + Math.random() * Math.max(80, rect.width - 120);
+        const sy = 40 + Math.random() * Math.max(80, rect.height - 120);
+        sticker.style.left = `${sx}px`;
+        sticker.style.top = `${sy}px`;
+
+        let isDraggingSticker = false;
+        let sOffX = 0;
+        let sOffY = 0;
+
+        sticker.addEventListener('pointerdown', (e) => {
+          isDraggingSticker = true;
+          const sRect = stage.getBoundingClientRect();
+          sOffX = (e.clientX - sRect.left) - sticker.offsetLeft;
+          sOffY = (e.clientY - sRect.top) - sticker.offsetTop;
+          sticker.setPointerCapture(e.pointerId);
+        });
+
+        sticker.addEventListener('pointermove', (e) => {
+          if (!isDraggingSticker) return;
+          const sRect = stage.getBoundingClientRect();
+          sticker.style.left = `${e.clientX - sRect.left - sOffX}px`;
+          sticker.style.top = `${e.clientY - sRect.top - sOffY}px`;
+        });
+
+        const stopSticker = (e) => {
+          if (!isDraggingSticker) return;
+          isDraggingSticker = false;
+          if (sticker.hasPointerCapture?.(e.pointerId)) {
+            sticker.releasePointerCapture(e.pointerId);
+          }
+        };
+
+        sticker.addEventListener('pointerup', stopSticker);
+        sticker.addEventListener('pointercancel', stopSticker);
+
+        stage.appendChild(sticker);
+      });
+    });
+
+    clearStickersBtn.addEventListener('click', () => {
+      stage.querySelectorAll('.placed-sticker').forEach((s) => s.remove());
+    });
+
+    resetLayoutBtn.addEventListener('click', () => {
+      initFolderPositions();
+    });
+
+    window.addEventListener('resize', () => {
+      const stageRect = stage.getBoundingClientRect();
+      folderStates.forEach((st) => {
+        const w = st.el.offsetWidth || 110;
+        const h = st.el.offsetHeight || 86;
+        st.x = Math.max(6, Math.min(stageRect.width - w - 6, st.x));
+        st.y = Math.max(6, Math.min(stageRect.height - h - 6, st.y));
+        st.el.style.left = `${st.x}px`;
+        st.el.style.top = `${st.y}px`;
+      });
+    });
+
+    initFolderPositions();
+    requestAnimationFrame(stepIcePhysics);
+  </script>
+</body>
+</html>
